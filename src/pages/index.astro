@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Uvas from '../components/Uvas.astro';
+---
+<Base title="Martín Vega · Bodega familiar en Villaescusa (Zamora)">
+  <section class="contenedor portada">
+    <Uvas size={260} />
+    <div class="portada-texto">
+      <p class="antetitulo">Villaescusa · Zamora</p>
+      <h1 class="portada-titulo">MARTÍN VEGA</h1>
+      <p class="lema">El capricho de conservar la tradición de generaciones que cuidaron con mimo estos viñedos.</p>
+      <p>Una pequeña bodega familiar: tres generaciones, dos viñas y el vino que compartimos con familia y amigos.</p>
+      <div class="botones">
+        <a class="boton boton-lleno" href="/historia">NUESTRA HISTORIA</a>
+        <a class="boton boton-vacio" href="/vinos">NUESTROS VINOS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-alt">
+    <div class="contenedor seccion dos-col">
+      <div class="foto-pendiente">Foto antigua de la vendimia</div>
+      <div class="col-texto">
+        <p class="antetitulo">Nuestra historia</p>
+        <h2 class="titulo">Tres generaciones, las mismas viñas</h2>
+        <p>Las viñas vienen de mi abuelo, Teodoro, que ya ha cumplido los cien años. Hoy las cuida mi padre. De niño, a finales de los años noventa, yo iba a vendimiar con toda la familia.</p>
+        <p>Desde 2016 elaboro vino con mi padre en nuestra pequeña bodega de garaje, también en Villaescusa.</p>
+        <a class="enlace" href="/historia">LEER LA HISTORIA COMPLETA</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion">
+    <p class="antetitulo">Viñedos</p>
+    <h2 class="titulo">Media hectárea en Villaescusa</h2>
+    <div class="parcelas">
+      <div class="parcela">
+        <h3>La Raya</h3>
+        <p>Cepas de unos 90 años, plantadas en vaso.</p>
+      </div>
+      <div class="parcela">
+        <h3>Los Valdemoros</h3>
+        <p>Cepas de unos 60 años, y el cabernet sauvignon que plantó mi padre en los años noventa.</p>
+      </div>
+    </div>
+    <div class="datos">
+      <div><strong>800 m</strong><span>de altitud</span></div>
+      <div><strong>Arenoso</strong><span>el suelo</span></div>
+      <div><strong>En vaso</strong><span>cepas tradicionales</span></div>
+      <div><strong>A mano</strong><span>la vendimia</span></div>
+    </div>
+    <p style="margin-top: 28px"><a class="enlace" href="/vinedos">CONOCER LOS VIÑEDOS</a></p>
+  </section>
+
+  <section class="seccion-alt">
+    <div class="contenedor seccion">
+      <p class="antetitulo">Nuestros vinos</p>
+      <h2 class="titulo">Lo que sale de nuestra bodega</h2>
+      <div class="vinos">
+        <a class="vino" href="/vinos#tinto">
+          <Uvas tipo="tinto" size={44} decorativa />
+          <h3>Tinto</h3>
+          <p>Tempranillo y cabernet sauvignon, con crianza en barrica de roble americano.</p>
+        </a>
+        <a class="vino" href="/vinos#malvasia">
+          <Uvas tipo="blanco" size={44} decorativa />
+          <h3>Malvasía</h3>
+          <p>100 % malvasía castellana. Aromático y untuoso.</p>
+        </a>
+        <a class="vino" href="/vinos#blanco">
+          <Uvas tipo="blanco" size={44} decorativa />
+          <h3>Blanco</h3>
+          <p>Malvasía y palomino, la colgajera del pueblo. Fresco y fácil de beber.</p>
+        </a>
+        <a class="vino" href="/vinos#rosado">
+          <Uvas tipo="rosado" size={44} decorativa />
+          <h3>Rosado</h3>
+          <p>Tempranillo por sangrado. Nuestra prueba más reciente, desde 2025.</p>
+        </a>
+      </div>
+      <p class="nota-vermut">Y en casa, un vermut sobre nuestro vino blanco, con el ajenjo como protagonista.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portada { padding-block: 88px 96px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; justify-content: center; }
+  .portada-texto { flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 20px; }
+  .portada-texto .antetitulo { margin: 0; }
+  .portada-titulo { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: 0.12em; }
+  .lema { font-style: italic; font-size: 20px; line-height: 1.45; color: var(--suave); text-wrap: balance; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+  .dos-col { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; }
+  .dos-col .foto-pendiente { flex: 1 1 380px; }
+  .col-texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
+  .col-texto .titulo { margin-bottom: 0; }
+  .parcelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+  .parcela { border-top: 1px solid var(--tinta); padding-top: 16px; }
+  .parcela h3, .vino h3 { font-weight: 400; font-size: 22px; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .datos div { background: var(--fondo-2); padding: 20px; display: flex; flex-direction: column; }
+  .datos strong { font-family: var(--titulos); font-size: 30px; font-weight: 300; }
+  .datos span { font-size: 14px; color: var(--suave); }
+  .vinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .vino { background: var(--fondo); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .vino p { font-size: 15px; }
+  .nota-vermut { margin-top: 28px; font-size: 15px; color: var(--suave); }
+</style>

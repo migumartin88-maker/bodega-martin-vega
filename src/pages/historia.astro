@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Nuestra historia · Martín Vega" description="Tres generaciones en las mismas viñas de Villaescusa (Zamora).">
+  <section class="contenedor seccion">
+    <p class="antetitulo">Nuestra historia</p>
+    <h1 class="titulo">Tres generaciones, las mismas viñas</h1>
+    <div class="historia">
+      <div class="texto">
+        <p>Las viñas vienen de mi abuelo, Teodoro, que ya ha cumplido los cien años. Hoy las cuida mi padre: dos viñedos de cepas en vaso, media hectárea en total, en Villaescusa (Zamora).</p>
+        <p>De niño, a finales de los años noventa, yo iba a vendimiar con toda la familia: tres generaciones juntas, tíos y primos incluidos. Mi abuelo conducía el tractor, echábamos la uva a granel sobre una lona de plástico y no faltaban las conversaciones de otras épocas sobre la gente del pueblo.</p>
+        <p>Desde 2016 elaboro vino con mi padre en nuestra pequeña bodega de garaje, también en Villaescusa. Cada cosecha sacamos entre 500 y 600 botellas de tinto y de 600 a 800 de blanco, que compartimos con familia y amigos. Desde la vendimia de 2025 hacemos además, como prueba, unas 50 botellas de rosado.</p>
+      </div>
+      <div class="fotos">
+        <div class="foto-pendiente">Foto antigua de la vendimia</div>
+        <div class="foto-pendiente">Foto actual de la bodega</div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .historia { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+  .historia .texto { flex: 1 1 420px; }
+  .fotos { flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px; }
+</style>

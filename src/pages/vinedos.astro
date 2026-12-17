@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Viñedos · Martín Vega" description="La Raya y Los Valdemoros: viñas viejas en vaso en Villaescusa (Zamora), a 800 metros de altitud.">
+  <section class="contenedor seccion">
+    <p class="antetitulo">Viñedos</p>
+    <h1 class="titulo">Nuestros viñedos</h1>
+    <div class="texto">
+      <p>Son dos parcelas pequeñas que suman media hectárea en el término de Villaescusa (Zamora). En La Raya, las cepas tienen unos 90 años; en Los Valdemoros, unos 60.</p>
+      <p>Están plantadas en vaso, a la manera tradicional, en suelo arenoso y a 800 metros de altitud, con inviernos muy fríos y veranos secos. La vendimia la hacemos a mano.</p>
+    </div>
+  </section>
+
+  <section class="seccion-alt">
+    <div class="contenedor seccion">
+      <h2 class="titulo">Las variedades</h2>
+      <ul class="variedades">
+        <li><strong>Tempranillo</strong>, que en la zona llamamos <em>tinta del país</em>. Es la base de nuestro tinto.</li>
+        <li><strong>Cabernet sauvignon</strong>, que plantó mi padre en los años noventa en Los Valdemoros y completa el tinto.</li>
+        <li><strong>Palomino</strong>, conocida en el pueblo como <em>colgajera</em>.</li>
+        <li><strong>Malvasía castellana.</strong> Con ella y la palomino hacemos los blancos.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .variedades { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .variedades li { background: var(--fondo); padding: 24px; }
+  .variedades strong { font-family: var(--titulos); font-weight: 400; font-size: 20px; letter-spacing: 0.04em; }
+</style>

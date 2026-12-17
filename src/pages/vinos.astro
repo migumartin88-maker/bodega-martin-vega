@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Uvas from '../components/Uvas.astro';
+---
+<Base title="Nuestros vinos · Martín Vega" description="Tinto, malvasía, blanco, rosado y vermut de elaboración familiar en Villaescusa (Zamora).">
+  <section class="contenedor seccion">
+    <p class="antetitulo">Nuestros vinos</p>
+    <h1 class="titulo">Lo que sale de nuestra bodega</h1>
+    <p class="intro">Elaboramos en nuestra pequeña bodega de garaje, para compartir con familia y amigos.</p>
+
+    <div class="lista">
+      <article id="tinto" class="vino">
+        <Uvas tipo="tinto" size={56} decorativa />
+        <div>
+          <h2>Tinto</h2>
+          <p>Tempranillo (70 %) y cabernet sauvignon (30 %) de La Raya y Los Valdemoros. Fermenta en depósitos de acero inoxidable y después tiene una crianza en barricas de roble americano. Sacamos entre 500 y 600 botellas por cosecha.</p>
+          <p class="servir">Servir entre 16 y 18 °C</p>
+        </div>
+      </article>
+
+      <article id="malvasia" class="vino">
+        <Uvas tipo="blanco" size={56} decorativa />
+        <div>
+          <h2>Malvasía</h2>
+          <p>100 % malvasía castellana.</p>
+          <p class="servir">Servir entre 6 y 8 °C</p>
+        </div>
+      </article>
+
+      <article id="blanco" class="vino">
+        <Uvas tipo="blanco" size={56} decorativa />
+        <div>
+          <h2>Blanco</h2>
+          <p>Mezcla de malvasía y palomino, la colgajera del pueblo. Entre los dos blancos sacamos de 600 a 800 botellas por cosecha.</p>
+          <p class="servir">Servir entre 6 y 8 °C</p>
+        </div>
+      </article>
+
+      <article id="rosado" class="vino">
+        <Uvas tipo="rosado" size={56} decorativa />
+        <div>
+          <h2>Rosado</h2>
+          <p>Nuestro vino más joven. Desde la vendimia de 2025 lo hacemos con tempranillo, por sangrado: justo después de encubar la uva, sacamos parte del mosto antes de que coja demasiado color. La primera tirada fue de unas 50 botellas.</p>
+        </div>
+      </article>
+
+      <article id="vermut" class="vino">
+        <span class="sin-uvas" aria-hidden="true"></span>
+        <div>
+          <h2>Vermut</h2>
+          <p>Lo elaboro en casa sobre nuestro vino blanco, con el ajenjo como protagonista. El dulzor y el color los ajustamos a nuestro gusto.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { color: var(--suave); margin-bottom: 40px; }
+  .lista { display: flex; flex-direction: column; }
+  .vino { display: flex; gap: 28px; padding-block: 32px; border-top: 1px solid var(--linea); scroll-margin-top: 24px; }
+  .vino > div { max-width: 680px; display: flex; flex-direction: column; gap: 10px; }
+  .vino h2 { font-weight: 400; font-size: 26px; letter-spacing: 0.06em; }
+  .servir { font-size: 14px; letter-spacing: 0.08em; color: var(--suave); }
+  .sin-uvas { flex: 0 0 56px; }
+  @media (max-width: 520px) { .vino { flex-direction: column; gap: 14px; } .sin-uvas { display: none; } }
+</style>
