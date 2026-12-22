@@ -1,5 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import invierno from '../assets/fotos/vina-invierno.jpg';
+import cepa1 from '../assets/fotos/cepa-vieja-1.jpg';
+import cepa2 from '../assets/fotos/cepa-vieja-2.jpg';
+import tinta from '../assets/fotos/cepa-tinta.jpg';
+import blanca from '../assets/fotos/cepa-blanca.jpg';
 ---
 <Base title="Viñedos · Martín Vega" description="La Raya y Los Valdemoros: viñas viejas en vaso en Villaescusa (Zamora), a 800 metros de altitud.">
   <section class="contenedor seccion">
@@ -8,6 +14,18 @@ import Base from '../layouts/Base.astro';
     <div class="texto">
       <p>Son dos parcelas pequeñas que suman media hectárea en el término de Villaescusa (Zamora). En La Raya, las cepas tienen unos 90 años; en Los Valdemoros, unos 60.</p>
       <p>Están plantadas en vaso, a la manera tradicional, en suelo arenoso y a 800 metros de altitud, con inviernos muy fríos y veranos secos. La vendimia la hacemos a mano.</p>
+    </div>
+    <div class="galeria">
+      <figure class="foto"><Image src={invierno} alt="Viñedo podado en invierno, con una encina al fondo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 360px" loading="eager" /><figcaption>La viña en invierno, después de la poda</figcaption></figure>
+      <figure class="foto"><Image src={cepa1} alt="Cepa vieja en vaso con los brazos abiertos" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 360px" /><figcaption>Una cepa vieja, formada en vaso</figcaption></figure>
+      <figure class="foto"><Image src={cepa2} alt="Tronco retorcido de una cepa vieja, con más cepas al fondo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 360px" /><figcaption>Troncos retorcidos por los años</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="contenedor seccion seccion-ano">
+    <h2 class="titulo">El año en la viña</h2>
+    <div class="texto">
+      <p>El año empieza con la poda de invierno. Después vienen el laboreo de la tierra, el alumbrado (descubrir el pie de la cepa) y la poda en verde, y termina con la vendimia. Contra las enfermedades usamos azufre y cobre, y vamos recuperando poco a poco las cepas viejas dañadas por la yesca, un hongo de la madera.</p>
     </div>
   </section>
 
@@ -20,11 +38,19 @@ import Base from '../layouts/Base.astro';
         <li><strong>Palomino</strong>, conocida en el pueblo como <em>colgajera</em>.</li>
         <li><strong>Malvasía castellana.</strong> Con ella y la palomino hacemos los blancos.</li>
       </ul>
+      <div class="galeria galeria-dos">
+        <figure class="foto"><Image src={tinta} alt="Cepa cargada de racimos de uva tinta bajo un cielo malva" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" /><figcaption>Uva tinta, lista para vendimiar</figcaption></figure>
+        <figure class="foto"><Image src={blanca} alt="Cepa con racimos dorados de uva blanca al atardecer" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" /><figcaption>Uva blanca al atardecer</figcaption></figure>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 48px; }
+  .galeria img { aspect-ratio: 4 / 5; }
+  .galeria-dos img { aspect-ratio: 1; object-position: 50% 70%; }
+  .seccion-ano { padding-top: 0; }
   .variedades { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .variedades li { background: var(--fondo); padding: 24px; }
   .variedades strong { font-family: var(--titulos); font-weight: 400; font-size: 20px; letter-spacing: 0.04em; }

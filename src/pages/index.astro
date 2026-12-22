@@ -1,6 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Uvas from '../components/Uvas.astro';
+import vendimia from '../assets/fotos/vendimia-atardecer.jpg';
+import invierno from '../assets/fotos/vina-invierno.jpg';
+import cepa from '../assets/fotos/cepa-vieja-2.jpg';
 ---
 <Base title="Martín Vega · Bodega familiar en Villaescusa (Zamora)">
   <section class="contenedor portada">
@@ -19,7 +23,9 @@ import Uvas from '../components/Uvas.astro';
 
   <section class="seccion-alt">
     <div class="contenedor seccion dos-col">
-      <div class="foto-pendiente">Foto antigua de la vendimia</div>
+      <figure class="foto foto-historia">
+        <Image src={vendimia} alt="Una persona de espaldas vendimia una cepa en vaso al atardecer" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 500px" />
+      </figure>
       <div class="col-texto">
         <p class="antetitulo">Nuestra historia</p>
         <h2 class="titulo">Tres generaciones, las mismas viñas</h2>
@@ -42,6 +48,10 @@ import Uvas from '../components/Uvas.astro';
         <h3>Los Valdemoros</h3>
         <p>Cepas de unos 60 años, y el cabernet sauvignon que plantó mi padre en los años noventa.</p>
       </div>
+    </div>
+    <div class="par">
+      <figure class="foto"><Image src={invierno} alt="Viñedo podado en invierno bajo un cielo azul con nubes, con una encina al fondo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" /></figure>
+      <figure class="foto"><Image src={cepa} alt="Cepa vieja en vaso, de tronco retorcido, recién podada" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" /></figure>
     </div>
     <div class="datos">
       <div><strong>800 m</strong><span>de altitud</span></div>
@@ -91,7 +101,10 @@ import Uvas from '../components/Uvas.astro';
   .lema { font-style: italic; font-size: 20px; line-height: 1.45; color: var(--suave); text-wrap: balance; }
   .botones { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
   .dos-col { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; }
-  .dos-col .foto-pendiente { flex: 1 1 380px; }
+  .foto-historia { flex: 1 1 380px; }
+  .foto-historia img { aspect-ratio: 1; object-position: 50% 78%; }
+  .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .par img { aspect-ratio: 4 / 3; object-position: 50% 45%; }
   .col-texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
   .col-texto .titulo { margin-bottom: 0; }
   .parcelas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
