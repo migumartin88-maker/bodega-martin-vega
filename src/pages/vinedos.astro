@@ -6,6 +6,9 @@ import cepa1 from '../assets/fotos/cepa-vieja-1.jpg';
 import cepa2 from '../assets/fotos/cepa-vieja-2.jpg';
 import tinta from '../assets/fotos/cepa-tinta.jpg';
 import blanca from '../assets/fotos/cepa-blanca.jpg';
+import primavera from '../assets/fotos/vina-primavera.jpg';
+import yesca from '../assets/fotos/cepa-yesca.jpg';
+import cuadrilla from '../assets/fotos/vendimia-cuadrilla.jpg';
 ---
 <Base title="Viñedos · Martín Vega" description="La Raya y Los Valdemoros: viñas viejas en vaso en Villaescusa (Zamora), a 800 metros de altitud.">
   <section class="contenedor seccion">
@@ -26,6 +29,11 @@ import blanca from '../assets/fotos/cepa-blanca.jpg';
     <h2 class="titulo">El año en la viña</h2>
     <div class="texto">
       <p>El año empieza con la poda de invierno. Después vienen el laboreo de la tierra, el alumbrado (descubrir el pie de la cepa) y la poda en verde, y termina con la vendimia. Contra las enfermedades usamos azufre y cobre, y vamos recuperando poco a poco las cepas viejas dañadas por la yesca, un hongo de la madera.</p>
+    </div>
+    <div class="galeria galeria-ano">
+      <figure class="foto"><Image src={primavera} alt="Cepas viejas en vaso con los brotes verdes de primavera y campos al fondo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" /><figcaption>La viña brotada, con los primeros racimos</figcaption></figure>
+      <figure class="foto"><Image src={yesca} alt="Tronco de una cepa vieja, abierto y con una piedra encajada en la hendidura" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 360px" /><figcaption>Una cepa vieja con yesca, abierta con una piedra para tratarla</figcaption></figure>
+      <figure class="foto"><Image src={cuadrilla} alt="Varias personas agachadas entre las cepas durante la vendimia" widths={[480, 800, 1130]} sizes="(max-width: 700px) 100vw, 540px" /><figcaption>La vendimia, a mano y entre todos</figcaption></figure>
     </div>
   </section>
 
@@ -49,6 +57,7 @@ import blanca from '../assets/fotos/cepa-blanca.jpg';
 <style>
   .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 48px; }
   .galeria img { aspect-ratio: 4 / 5; }
+  .galeria-ano img { aspect-ratio: 4 / 3; }
   .galeria-dos img { aspect-ratio: 1; object-position: 50% 70%; }
   .seccion-ano { padding-top: 0; }
   .variedades { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }

@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Uvas from '../components/Uvas.astro';
 import copas from '../assets/fotos/copas.jpg';
-import tinta from '../assets/fotos/cepa-tinta.jpg';
+import tinta from '../assets/fotos/uva-tinta.jpg';
 import uvaBlanca from '../assets/fotos/uva-blanca.jpg';
-import mosto from '../assets/fotos/mosto-blanco.jpg';
+import copasBlanco from '../assets/fotos/copas-blanco.jpg';
 import sangrado from '../assets/fotos/sangrado-rosado.jpg';
 import densimetro from '../assets/fotos/densimetro.jpg';
 ---
@@ -24,7 +24,7 @@ import densimetro from '../assets/fotos/densimetro.jpg';
           <p>Tempranillo y cabernet sauvignon de La Raya y Los Valdemoros. El tempranillo madura antes y lo vendimiamos unos quince días antes que el cabernet, así que cada uno fermenta por su lado, en acero inoxidable, entre 20 y 25 días. Después el vino pasa el invierno en el depósito y termina con una crianza en barricas de roble americano. No lo clarificamos ni lo filtramos. Sacamos entre 500 y 600 botellas por cosecha.</p>
           <p class="servir">Servir entre 16 y 18 °C</p>
         </div>
-        <figure class="foto"><Image src={tinta} alt="Cepa cargada de racimos de uva tinta" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
+        <figure class="foto"><Image src={tinta} alt="Racimos de uva tinta recién vendimiada, de cerca" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
       </article>
 
       <article id="malvasia" class="vino">
@@ -44,7 +44,7 @@ import densimetro from '../assets/fotos/densimetro.jpg';
           <p>Mezcla de malvasía y palomino, la colgajera del pueblo. Lo elaboramos igual que el malvasía: prensado inmediato, mosto en frío y fermentación en acero inoxidable. Entre los dos blancos sacamos de 600 a 800 botellas por cosecha.</p>
           <p class="servir">Servir entre 6 y 8 °C</p>
         </div>
-        <figure class="foto"><Image src={mosto} alt="Mosto blanco recién prensado en un cubo" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
+        <figure class="foto"><Image src={copasBlanco} alt="Dos copas de vino blanco sobre una mesa de barro" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
       </article>
 
       <article id="rosado" class="vino">
@@ -54,7 +54,7 @@ import densimetro from '../assets/fotos/densimetro.jpg';
           <p>Nuestro vino más joven. Desde la vendimia de 2025 lo hacemos con tempranillo, por sangrado: justo después de encubar la uva, sacamos parte del mosto antes de que coja demasiado color. La primera tirada fue de unas 50 botellas.</p>
           <p class="servir">Servir entre 8 y 10 °C</p>
         </div>
-        <figure class="foto"><Image src={sangrado} alt="Mosto rosado saliendo de un depósito de acero a un cubo" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
+        <figure class="foto"><Image src={sangrado} alt="Chorro de mosto rosado que forma espuma al caer" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 300px" /></figure>
       </article>
 
       <article id="vermut" class="vino">
