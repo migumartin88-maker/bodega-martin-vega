@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 import tractor from '../assets/fotos/tractor-abuelo.jpg';
 import padre from '../assets/fotos/padre-vendimia.jpg';
 import bodega from '../assets/fotos/bodega.jpg';
+import aerea1956 from '../assets/fotos/valdemoros-1956.jpg';
+import aerea1973 from '../assets/fotos/valdemoros-1973.jpg';
+import aerea2000 from '../assets/fotos/valdemoros-2000.jpg';
 ---
 <Base title="Nuestra historia · Martín Vega" description="Cuatro generaciones cuidando la misma viña en Villaescusa (Zamora).">
   <section class="contenedor seccion">
@@ -37,6 +40,28 @@ import bodega from '../assets/fotos/bodega.jpg';
   </section>
 
   <section class="contenedor seccion seccion-carros">
+    <h2 class="titulo">Los Valdemoros desde el aire</h2>
+    <div class="texto">
+      <p>En 1956 era una sola viña. Hacia el año 2000 ya se distinguían las cuatro partes del reparto. La marcada es la nuestra.</p>
+    </div>
+    <div class="aereas">
+      <figure class="foto">
+        <Image src={aerea1956} alt="Foto aérea en blanco y negro de una viña alargada, sin divisiones" widths={[480, 800, 1370]} sizes="(max-width: 1160px) 100vw, 1100px" />
+        <figcaption>1956-1957</figcaption>
+      </figure>
+      <figure class="foto">
+        <Image src={aerea1973} alt="La misma viña en blanco y negro, con las cepas en hileras" widths={[480, 800, 1370]} sizes="(max-width: 1160px) 100vw, 1100px" />
+        <figcaption>Entre 1973 y 1986</figcaption>
+      </figure>
+      <figure class="foto">
+        <Image src={aerea2000} alt="La misma viña en color, dividida en cuatro franjas; la segunda está marcada con una línea blanca" widths={[480, 800, 1370]} sizes="(max-width: 1160px) 100vw, 1100px" />
+        <figcaption>Entre 1997 y 2003</figcaption>
+      </figure>
+    </div>
+    <p class="fuente">Ortofotos: Instituto Geográfico Nacional, Fototeca Digital (CC BY 4.0). Recortadas y giradas.</p>
+  </section>
+
+  <section class="contenedor seccion seccion-carros">
     <h2 class="titulo">Ocho cestos por carro</h2>
     <div class="texto">
       <p>Mi padre era un niño a finales de los años cincuenta, y se acuerda bien de la cuadrilla que salía a vendimiar. Iban en uno o dos carros, cada uno tirado por dos mulas. En cada carro cabían ocho cestos, y en cada cesto, unos setenta kilos de uva.</p>
@@ -60,6 +85,8 @@ import bodega from '../assets/fotos/bodega.jpg';
 
 <style>
   .seccion-carros { padding-top: 0; }
+  .aereas { display: grid; gap: 24px; margin-top: 32px; }
+  .fuente { font-size: 14px; margin-top: 16px; opacity: .75; }
   .historia { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
   .historia .texto { flex: 1 1 420px; }
   .fotos { flex: 1 1 320px; display: flex; flex-direction: column; gap: 28px; }
