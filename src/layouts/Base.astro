@@ -5,7 +5,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Bodega familiar en Villaescusa (Zamora): tres generaciones, dos viñas y el vino que compartimos con familia y amigos.',
+  description = 'Bodega familiar en Villaescusa (Zamora): cuatro generaciones, dos viñas y el vino que compartimos con familia y amigos.',
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonica = new URL(path, Astro.site).href;
