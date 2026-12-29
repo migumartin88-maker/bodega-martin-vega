@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { articulosPublicados, fechaLarga } from '../../articulos';
+const articulos = await articulosPublicados();
+---
+<Base title="Artículos sobre vino · Martín Vega" description="Dichos del vino, vendimia y elaboración en casa, contados desde una bodega familiar de Villaescusa (Zamora).">
+  <section class="contenedor seccion">
+    <p class="antetitulo">Artículos</p>
+    <h1 class="titulo">El vino y lo que lleva detrás</h1>
+    <div class="texto">
+      <p>Dichos, viña y bodega, contados por una familia que hace vino en Villaescusa.</p>
+    </div>
+    <ul class="lista">
+      {articulos.map(({ id, data }, i) => (
+        <li>
+          <a href={`/articulos/${id}`}>
+            <Image src={data.imagen} alt="" widths={[480, 800, 1100]} sizes="(max-width: 700px) 100vw, 540px" loading={i === 0 ? 'eager' : 'lazy'} />
+            <h2>{data.titulo}</h2>
+          </a>
+          <p class="fecha"><time datetime={data.fecha.toISOString().slice(0, 10)}>{fechaLarga(data.fecha)}</time></p>
+          <p>{data.descripcion}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .lista { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 48px 32px; }
+  .lista img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .lista h2 { font-size: 26px; line-height: 1.25; margin-top: 20px; }
+  .lista .fecha { font-size: 14px; color: var(--suave); margin: 6px 0 10px; }
+</style>

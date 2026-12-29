@@ -2,18 +2,23 @@
 interface Props {
   title: string;
   description?: string;
+  imagen?: string;
+  tipo?: 'website' | 'article';
 }
 const {
   title,
   description = 'Bodega familiar en Villaescusa (Zamora): cuatro generaciones, dos viñas y el vino que compartimos con familia y amigos.',
+  imagen: imagenPropia = '/compartir.jpg',
+  tipo = 'website',
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonica = new URL(path, Astro.site).href;
-const imagen = new URL('/compartir.jpg', Astro.site).href;
+const imagen = new URL(imagenPropia, Astro.site).href;
 const nav = [
   { href: '/historia', label: 'Historia' },
   { href: '/vinedos', label: 'Viñedos' },
   { href: '/vinos', label: 'Vinos' },
+  { href: '/articulos', label: 'Artículos' },
 ];
 ---
 <!doctype html>
@@ -24,7 +29,7 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonica} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -40,6 +45,7 @@ const nav = [
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Jost:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
+    <slot name="cabeza" />
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -48,7 +54,7 @@ const nav = [
         <a href="/" class="marca">MARTÍN VEGA</a>
         <nav aria-label="Principal">
           {nav.map((item) => (
-            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            <a href={item.href} aria-current={path === item.href || path.startsWith(item.href + '/') ? 'page' : undefined}>
               {item.label.toUpperCase()}
             </a>
           ))}
@@ -122,6 +128,11 @@ const nav = [
   .cabecera nav { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; letter-spacing: 0.14em; }
   .cabecera nav a { padding: 12px 10px; }
   .cabecera nav a[aria-current='page'] { color: var(--berenjena); border-bottom: 1px solid var(--berenjena); }
+
+  @media (max-width: 480px) {
+    .cabecera nav { width: 100%; justify-content: space-between; gap: 0; font-size: 12px; letter-spacing: 0.08em; }
+    .cabecera nav a { padding: 12px 2px; }
+  }
 
   .pie { border-top: 1px solid var(--linea); }
   .pie-fila { padding-block: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: var(--suave); }
